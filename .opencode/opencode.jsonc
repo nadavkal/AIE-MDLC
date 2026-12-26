@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Skills live in .opencode/skills/ and are also auto-discovered by OpenCode v2.
+  // This entry documents the plugin skill root for project-local use.
+  "skills": ["./.opencode/skills"],
+
+  // Project-local helper permissions for the MDLC plugin.
+  // Reviewer-specific read-only restrictions are set on the agent below.
+  "permissions": [
+    { "action": "skill", "resource": "mdlc-*", "effect": "allow" },
+    { "action": "subagent", "resource": "mdlc-reviewer", "effect": "allow" }
+  ],
+
+  "agents": {
+    "mdlc-reviewer": {
+      "description": "Independent read-only MDLC reviewer for a bounded evidence kit",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
+
+  "commands": {
+    "mdlc-status": {
+      "description": "Report MDLC project status and next permitted action",
+      "template": "Load the mdlc-lifecycle-orchestrator skill. Inspect MDLC project state with `python3 -m mdlc status --json` (read-only) and summarize stage status, pending reviews, gates, budgets, approvals, stale artifacts and the next permitted action. Do not approve on behalf of a human or invent budgets, models or thresholds. Additional arguments: $ARGUMENTS"
+    },
+    "mdlc-review": {
+      "description": "Run a bounded independent MDLC review in a read-only child session",
+      "agent": "mdlc-reviewer",
+      "subagent": true,
+      "template": "Review only the bounded evidence kit supplied below using the mdlc-reviewer instructions. Challenge methodology, assumptions, leakage, reproducibility, statistics, alternative explanations and whether conclusions follow from evidence. Return scope, inputs, checks, discrepancies with severity, limitations and outcome (pass, changes_requested or blocked). Do not edit files or run shell commands. Evidence kit: $ARGUMENTS"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aie-mdlc"
+version = "0.1.0"
+description = "Local-first AIE-MDLC lifecycle state, gates and adapters"
+requires-python = ">=3.11"
+
+[project.scripts]
+mdlc = "mdlc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mdlc*"]

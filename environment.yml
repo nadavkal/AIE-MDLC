@@ -1,0 +1,11 @@
+name: mdlc-local
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  # Local MLflow tracking server and file-backed registry.
+  # Without mlflow installed, mdlc.tracking falls back to .mdlc/mlflow/*.json
+  # (same local subset, no remote server). Remote MLflow is a future adapter.
+  - mlflow
+  # Project-owned scientific dependencies belong to the customer project's own
+  # versioned Conda environment; add project-specific packages there.
