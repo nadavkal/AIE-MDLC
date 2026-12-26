@@ -2,6 +2,8 @@
 
 A versioned specification and local-first implementation of a 15-stage autonomous model development life cycle: business framing, literature review, data discovery, adaptive EDA, dataset and feature engineering, model exploration, independent acceptance, productionization, monitoring, maintenance and retirement.
 
+![AIE-MDLC workflow: 15 stages and 157 steps across discovery, data & features, modeling and operations](AIE-MDLC-Workflow.gif)
+
 The repository contains:
 
 - **Normative specification** — shared contracts, architecture, and one contract per stage in [`spec/`](spec/).
